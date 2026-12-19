@@ -13,8 +13,6 @@ To run as administrator, from Ctrl + R, type `powershell`, then press Ctrl + Shi
 
 # Common Commands
 
-## Miscellaneous
-
 ### echo - Display a message or output text
 This command displays a message or outputs text to the console.
 ```powershell
@@ -77,6 +75,77 @@ git diff --no-index file1.txt file2.txt
 
 This command compares the contents of two files or directories and displays the differences between them. The `--no-index` option allows you to compare files that are not part of a Git repository.
 
+## Aliases
+### Temporary Aliases - Create temporary aliases for commands
+You can create aliases for commands to make them easier to remember or type. For example, you can create an alias for the `Get-Process` cmdlet:
+```powershell
+New-Alias -Name <shortcut> -Value <command>
+```
+
+Note: There are two ways to create an alias in PowerShell. You can use the `New-Alias` cmdlet or the `Set-Alias` cmdlet.
+New-Alias creates a new alias, while Set-Alias modifies an existing alias. If the alias already exists, you can use the `-Force` parameter to overwrite it.
+ 
+```powershell
+New-Alias -Name np -Value Notepad.exe
+```
+
+### Permanent Aliases - Create permanent aliases for commands
+You can create permanent aliases for commands by adding them to your PowerShell profile script. The profile script is a PowerShell script that runs every time you start a new PowerShell session.
+Steps:
+1. Create the profile file (if it doesn't exist yet):
+```powershell
+if (!(Test-Path $PROFILE)) { New-Item -Type File -Path $PROFILE -Force }
+```
+
+2. Open the profile in Notepad:
+```powershell
+notepad $PROFILE
+```
+In the Notepad window that opens, you can add your Set-Alias commands to create permanent aliases. For example:
+```powershell
+# Permanent Aliases (for single commands) in $PROFILE
+Set-Alias -Name np -Value Notepad.exe
+```
+
+3. Add your Set-Alias commands to the file, save it, and reload your profile:
+```powershell
+. $PROFILE
+```
+
+### Aliases with parameters - Create functions with parameters and create aliases for them
+You can create functions with parameters and then create aliases for those functions. 
+
+This allows you to create more complex commands that can accept input and perform specific actions.
+
+For example, you can create a function that takes a file path as a parameter and opens it in Notepad:
+```powershell
+function Open-FileInNotepad {
+	param (
+		[string]$filePath
+	)
+	Start-Process Notepad.exe $filePath
+}
+```
+Then, you can create an alias for this function:
+```powershell
+Set-Alias -Name ofn -Value Open-FileInNotepad
+```
+
+Note: functions are temporarily available only for the current session. To make them permanent, you can add them to your PowerShell profile script. For example:
+Your $PROFILE file would look just like a regular PowerShell script:
+``` powershell
+# --- Permanent Aliases (for single commands) ---
+Set-Alias -Name gpp -Value Get-Process
+Set-Alias -Name np -Value Notepad.exe
+
+# --- Permanent Functions (for commands with arguments) ---
+function gs { git status }
+function gp { git pull }
+
+# You can also accept extra arguments using $args
+function gco { git checkout $args }
+```
+
 ## Environment
 
 ### Set Environment Variable - Set an environment variable
@@ -100,7 +169,7 @@ For example, this command sets an environment variable named "MY_VARIABLE" with 
 setx MY_VARIABLE "Hello, World!"
 ```
 
-## Navigation 
+## Navigation & Searching
 ### pwd - Print working directory path
 This command displays the current working directory path.
 ```powershell
@@ -178,6 +247,37 @@ Open the current directory using the default file explorer
 ``` powershell
 ii .
 ```
+
+### Search for files or directories
+This command searches for files or directories that match the specified pattern, allowing you to locate specific items on the system.
+```powershell
+Get-ChildItem -Path <directory_path> -Filter <pattern> -Recurse
+```
+
+### Search string in files
+This command searches for a specified string in files within a directory, allowing you to locate specific content in files.
+```powershell
+Select-String -Path <directory_path>\* -Pattern <string> -Recurse
+```
+
+For example, this command searches for the string "example" in all files within the current directory and its subdirectories:
+```powershell
+Select-String -Path .\* -Pattern "example" -Recurse
+```
+
+Note: This command is similar to the `grep` command in Unix-like systems and can be used to search for text patterns in files.
+
+### Replace string in files
+
+sed Task	sed Command	PowerShell Equivalent
+Print modified output	sed 's/old/new/g' file.txt	(Get-Content file.txt) -replace 'old', 'new'
+In-place edit (-i)	sed -i 's/old/new/g' file.txt	(Get-Content file.txt) -replace 'old', 'new' | Set-Content file.txt
+Case-sensitive replace	sed 's/Old/New/g' file.txt	(Get-Content file.txt) -creplace 'Old', 'New'
+Literal string replace (no regex)	sed 's/a.b/c.d/g' file.txt	(Get-Content file.txt).Replace('a.b', 'c.d') | Set-Content file.txt
+Delete matching lines (d)	sed '/pattern/d' file.txt	(Get-Content file.txt) -notmatch 'pattern' | Set-Content file.txt
+Print matching lines (-n /p)	sed -n '/pattern/p' file.txt	(Get-Content file.txt) -match 'pattern'
+
+
 
 ## File and Directory Management
 ### mkdir - Make a new directory
