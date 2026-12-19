@@ -12,7 +12,7 @@ Ctrl + R, then type `powershell` and hit enter.
 To run as administrator, from Ctrl + R, type `powershell`, then press Ctrl + Shift + Enter.
 
 # Common Commands
-
+## Basic Commands
 ### echo - Display a message or output text
 This command displays a message or outputs text to the console.
 ```powershell
@@ -265,7 +265,35 @@ For example, this command searches for the string "example" in all files within 
 Select-String -Path .\* -Pattern "example" -Recurse
 ```
 
-Note: This command is similar to the `grep` command in Unix-like systems and can be used to search for text patterns in files.
+Note: This command is similar to the `grep` command in Unix-like systems and can be used to search for text patterns in files. 
+However, powershell is slower due to its object-oriented nature, so for large files or directories, it may take longer to complete the search.
+Grep is faster for searching text in files, but it does not provide the same level of integration with the PowerShell environment.
+
+You can also install the `grep` command on Windows using tools like Git Bash or Cygwin, which provide a Unix-like environment on Windows.
+You can then use the `grep` command in PowerShell by calling it with its full path or by adding its directory to the system's PATH environment variable.
+
+For example, if you have Git Bash installed, you can use the `grep` command in PowerShell like this:
+```powershell
+& "$Env:ProgramFiles\Git\bin\bash.exe" -l -c "grep -r 'example' ."
+```
+
+Or you can create a function in your PowerShell profile to make it easier to use:
+
+Create a Shortcut in $PROFILE:
+1. add a function or alias to your PowerShell $PROFILE so you can simply type gbash:
+```powershell
+function gbash {
+    & "$Env:ProgramFiles\Git\bin\bash.exe" -l -i @args
+}
+```
+Then you can use the `grep` command in PowerShell like this:
+```powershell
+gbash grep -r 'example' .
+```
+
+Note: You could also try to add grep.exe to your system's PATH environment variable, but this is not recommended as other .exe files in the Git Bash bin directory may not work properly in PowerShell due to differences in the environment and dependencies.
+To do this properly, you would need to place grep.exe in a different directory and add that directory to your system's PATH environment variable, but then you need to ensure that git bash also has access to that directory and can find grep.exe, which may require additional configuration and testing.
+That said, it is generally easier and more reliable to use the full path to grep.exe or create a function or alias in your PowerShell profile as described above.
 
 ### Replace string in files
 
