@@ -269,15 +269,28 @@ Note: This command is similar to the `grep` command in Unix-like systems and can
 
 ### Replace string in files
 
-sed Task	sed Command	PowerShell Equivalent
-Print modified output	sed 's/old/new/g' file.txt	(Get-Content file.txt) -replace 'old', 'new'
-In-place edit (-i)	sed -i 's/old/new/g' file.txt	(Get-Content file.txt) -replace 'old', 'new' | Set-Content file.txt
-Case-sensitive replace	sed 's/Old/New/g' file.txt	(Get-Content file.txt) -creplace 'Old', 'New'
-Literal string replace (no regex)	sed 's/a.b/c.d/g' file.txt	(Get-Content file.txt).Replace('a.b', 'c.d') | Set-Content file.txt
-Delete matching lines (d)	sed '/pattern/d' file.txt	(Get-Content file.txt) -notmatch 'pattern' | Set-Content file.txt
-Print matching lines (-n /p)	sed -n '/pattern/p' file.txt	(Get-Content file.txt) -match 'pattern'
+| Task | sed Command | PowerShell Equivalent |
+|---|---|---|
+| Print modified output | `sed 's/old/new/g' file.txt` | `(Get-Content file.txt) -replace 'old', 'new'` |
+| In-place edit (`-i`) | `sed -i 's/old/new/g' file.txt` | `(Get-Content file.txt) -replace 'old', 'new' \| Set-Content file.txt` |
+| Case-sensitive replace | `sed 's/Old/New/g' file.txt` | `(Get-Content file.txt) -creplace 'Old', 'New'` |
+| Literal string replace (no regex) | `sed 's/a.b/c.d/g' file.txt` | `(Get-Content file.txt).Replace('a.b', 'c.d') \| Set-Content file.txt` |
+| Delete matching lines (`d`) | `sed '/pattern/d' file.txt` | `(Get-Content file.txt) -notmatch 'pattern' \| Set-Content file.txt` |
+| Print matching lines (`-n /p`) | `sed -n '/pattern/p' file.txt` | `(Get-Content file.txt) -match 'pattern'` |
 
+Note: PowerShell uses regular expressions for pattern matching, similar to `sed`. The `-replace` operator is used for string replacement, and the `Set-Content` cmdlet is used to write the modified content back to the file.
 
+Also: '|' is the pipe operator in PowerShell, which passes the output of one command as input to another command. (This is similar concept to piping / pipline builder patterns in programming languages.)
+
+For example, a builder pattern in C# might look like this:
+```Csharp
+var result = new StringBuilder()
+	.Append("Hello")
+	.Append(" ")
+	.Append("World")
+	.ToString();
+```
+Where we are chaining method calls to build a string. In PowerShell, we can achieve similar functionality using the pipe operator to chain commands together.
 
 ## File and Directory Management
 ### mkdir - Make a new directory
