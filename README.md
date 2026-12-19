@@ -75,8 +75,8 @@ git diff --no-index file1.txt file2.txt
 
 This command compares the contents of two files or directories and displays the differences between them. The `--no-index` option allows you to compare files that are not part of a Git repository.
 
-## Aliases
-### Temporary Aliases - Create temporary aliases for commands
+### Aliases
+#### Temporary Aliases - Create temporary aliases for commands
 You can create aliases for commands to make them easier to remember or type. For example, you can create an alias for the `Get-Process` cmdlet:
 ```powershell
 New-Alias -Name <shortcut> -Value <command>
@@ -89,7 +89,7 @@ New-Alias creates a new alias, while Set-Alias modifies an existing alias. If th
 New-Alias -Name np -Value Notepad.exe
 ```
 
-### Permanent Aliases - Create permanent aliases for commands
+#### Permanent Aliases - Create permanent aliases for commands
 You can create permanent aliases for commands by adding them to your PowerShell profile script. The profile script is a PowerShell script that runs every time you start a new PowerShell session.
 Steps:
 1. Create the profile file (if it doesn't exist yet):
@@ -112,7 +112,7 @@ Set-Alias -Name np -Value Notepad.exe
 . $PROFILE
 ```
 
-### Aliases with parameters - Create functions with parameters and create aliases for them
+#### Aliases with parameters - Create functions with parameters and create aliases for them
 You can create functions with parameters and then create aliases for those functions. 
 
 This allows you to create more complex commands that can accept input and perform specific actions.
