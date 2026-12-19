@@ -280,7 +280,7 @@ Note: This command is similar to the `grep` command in Unix-like systems and can
 
 Note: PowerShell uses regular expressions for pattern matching, similar to `sed`. The `-replace` operator is used for string replacement, and the `Set-Content` cmdlet is used to write the modified content back to the file.
 
-Also: '|' is the pipe operator in PowerShell, which passes the output of one command as input to another command. (This is similar concept to piping / pipline builder patterns in programming languages.)
+Also: '|' is the pipe operator in PowerShell, which passes the output of one command as input to another command. (This is similar concept to piping / chaining / builder patterns in programming languages.)
 
 For example, a builder pattern in C# might look like this:
 ```Csharp
